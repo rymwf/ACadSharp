@@ -55,55 +55,54 @@ public partial class HatchPattern
 	{
 		List<HatchPattern> patterns = new List<HatchPattern>();
 		HatchPattern current = null;
+		int lineNumber = 0;
 
-		var lines = File.ReadLines(path)
-			.Select(line => line.Trim())
-			.Where(line => !string.IsNullOrWhiteSpace(line) && !line.StartsWith(";"))
-			.ToQueue();
-
-		List<int> leadingIndices = lines.Select((line, i) => (line, i))
-			.Where(t => t.line.StartsWith("*"))
-			.Select(t => t.i)
-			.OrderBy(i => i).ToList();
-
-		leadingIndices.Add(lines.Count);
-
-		while (lines.TryDequeue(out string line))
+		foreach (string record in File.ReadLines(path))
 		{
-			if (line.StartsWith("*"))
-			{
-				int index = line.IndexOf(',');
-				string noPrefix = line.Remove(0, 1);
-				current = new HatchPattern(noPrefix.Substring(0, index - 1));
-				current.Description = new string(noPrefix.Skip(index).ToArray()).Trim();
+			lineNumber++;
+			int comment = record.IndexOf(';');
+			string line = (comment < 0 ? record : record.Substring(0, comment)).Trim();
+			if (line.Length == 0)
+				continue;
 
+			if (line[0] == '*')
+			{
+				int comma = line.IndexOf(',');
+				int nameEnd = comma < 0 ? line.Length : comma;
+				string name = line.Substring(1, nameEnd - 1).Trim();
+				if (name.Length == 0)
+					throw new FormatException($"PAT line {lineNumber}: pattern name is empty.");
+				current = new HatchPattern(name) { Description = comma < 0 ? null : line.Substring(comma + 1).Trim() };
 				patterns.Add(current);
+				continue;
 			}
-			else
+
+			string[] data = line.Split(',');
+			if (current == null || data.Length < 5)
+				throw new FormatException($"PAT line {lineNumber}: expected a pattern header followed by angle, origin, and offsets.");
+
+			double Number(int column)
 			{
-				//;angle, x, y, shift, offset, [dash, space, ...]
-				string[] data = line.Split(',');
-				Line l = new Line();
-				//angle
-				l.Angle = MathHelper.DegToRad(double.Parse(data[0], CultureInfo.InvariantCulture));
-				//x, y
-				l.BasePoint = new XY(double.Parse(data[1], CultureInfo.InvariantCulture), double.Parse(data[2], CultureInfo.InvariantCulture));
-
-				double shift = double.Parse(data[3], CultureInfo.InvariantCulture);
-				double offset = double.Parse(data[4], CultureInfo.InvariantCulture);
-				XY dir = new XY(shift, offset);
-				double cos = Math.Cos(l.Angle);
-				double sin = Math.Sin(l.Angle);
-				l.Offset = new XY(dir.X * cos - dir.Y * sin, dir.X * sin + dir.Y * cos);
-
-				IEnumerable<string> dashes = data.Skip(5);
-				if (dashes.Any())
-				{
-					l.DashLengths.AddRange(dashes.Select(d => double.Parse(d, CultureInfo.InvariantCulture)));
-				}
-
-				current.Lines.Add(l);
+				if (!double.TryParse(data[column], NumberStyles.Float, CultureInfo.InvariantCulture, out double value) ||
+					double.IsInfinity(value) || double.IsNaN(value))
+					throw new FormatException($"PAT line {lineNumber}: invalid number in column {column + 1}.");
+				return value;
 			}
+
+			Line definition = new Line
+			{
+				Angle = MathHelper.DegToRad(Number(0)),
+				BasePoint = new XY(Number(1), Number(2))
+			};
+			// PAT delta-x and delta-y are relative to the line; DXF stores an OCS vector.
+			double shift = Number(3);
+			double spacing = Number(4);
+			double cos = Math.Cos(definition.Angle);
+			double sin = Math.Sin(definition.Angle);
+			definition.Offset = new XY(shift * cos - spacing * sin, shift * sin + spacing * cos);
+			for (int i = 5; i < data.Length; i++)
+				definition.DashLengths.Add(Number(i));
+			current.Lines.Add(definition);
 		}
 
 		return patterns;

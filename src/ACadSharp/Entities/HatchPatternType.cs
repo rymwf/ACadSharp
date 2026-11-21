@@ -1,21 +1,26 @@
 ﻿namespace ACadSharp.Entities
 {
 	/// <summary>
-	/// Hatch pattern fill type.
+	/// Source of the hatch pattern definition (DXF group 76).
 	/// </summary>
 	public enum HatchPatternType
 	{
 		/// <summary>
-		/// Pattern fill.
+		/// User-defined pattern.
 		/// </summary>
-		PatternFill = 0,
+		UserDefined = 0,
 		/// <summary>
-		/// Solid fill.
+		/// Predefined pattern.
 		/// </summary>
-		SolidFill = 1,
+		Predefined = 1,
 		/// <summary>
 		/// Custom hatch pattern from a pattern file.
 		/// </summary>
 		Custom = 2,
+
+		/// <summary>Legacy name for <see cref="UserDefined"/>.</summary>
+		PatternFill = UserDefined,
+		/// <summary>Legacy name for <see cref="Predefined"/>. Use <see cref="Hatch.IsSolid"/> to check for a solid fill.</summary>
+		SolidFill = Predefined,
 	}
 }

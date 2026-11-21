@@ -648,7 +648,7 @@ internal abstract class DxfSectionReaderBase
 				return true;
 			case 63:
 				GradientColor colorByIndex = hatch.GradientColor.Colors.LastOrDefault();
-				if (colorByIndex != null)
+				if (colorByIndex != null && !colorByIndex.Color.IsTrueColor)
 				{
 					colorByIndex.Color = new Color((short)this._reader.ValueAsUShort);
 				}
@@ -657,9 +657,10 @@ internal abstract class DxfSectionReaderBase
 				GradientColor colorByRgb = hatch.GradientColor.Colors.LastOrDefault();
 				if (colorByRgb != null)
 				{
-					//TODO: Hatch assign color by true color
-					//TODO: Is always duplicated by 63, is it needed??
-					//colorByRgb.Color = new Color(this._reader.LastValueAsShort);
+					uint rgb = unchecked((uint)this._reader.ValueAsInt);
+					// AutoCAD writes 0x00RRGGBB; older ACadSharp output also used a 0xC2 color method byte.
+					if (rgb >> 24 == 0 || rgb >> 24 == 0xC2)
+						colorByRgb.Color = new Color((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb);
 				}
 				return true;
 			case 470:
