@@ -662,6 +662,7 @@ internal abstract partial class DxfSectionWriterBase
 
 		if (this.Version <= ACadVersion.AC1015
 			|| hatch.GradientColor == null
+			|| (!hatch.IsSolid && !hatch.GradientColor.Enabled)
 			|| (hatch.Pattern != null && hatch.Pattern.Lines.Count > 0))
 		{
 			return;
@@ -680,7 +681,7 @@ internal abstract partial class DxfSectionWriterBase
 			this._writer.Write(63, color.Color.GetApproxIndex());
 			if (color.Color.IsTrueColor)
 			{
-				this._writer.WriteCmColor(421, color.Color);
+				this._writer.Write(421, color.Color.R << 16 | color.Color.G << 8 | color.Color.B);
 			}
 		}
 
@@ -796,29 +797,26 @@ internal abstract partial class DxfSectionWriterBase
 
 	private void writeHatchPattern(Hatch hatch, HatchPattern pattern)
 	{
-		if (pattern == null || pattern.Lines.Count == 0)
+		if (hatch.IsSolid || pattern == null)
 		{
 			return;
 		}
 
-		if (!hatch.IsSolid)
+		this._writer.Write(52, MathHelper.RadToDeg(hatch.PatternAngle));
+		this._writer.Write(41, hatch.PatternScale);
+		this._writer.Write(77, (short)(hatch.IsDouble ? 1 : 0));
+		this._writer.Write(78, (short)pattern.Lines.Count);
+		foreach (HatchPattern.Line line in pattern.Lines)
 		{
-			this._writer.Write(52, MathHelper.RadToDeg(hatch.PatternAngle));
-			this._writer.Write(41, hatch.PatternScale);
-			this._writer.Write(77, (short)(hatch.IsDouble ? 1 : 0));
-			this._writer.Write(78, (short)pattern.Lines.Count);
-			foreach (HatchPattern.Line line in pattern.Lines)
+			this._writer.Write(53, MathHelper.RadToDeg(line.Angle));
+			this._writer.Write(43, line.BasePoint.X);
+			this._writer.Write(44, line.BasePoint.Y);
+			this._writer.Write(45, line.Offset.X);
+			this._writer.Write(46, line.Offset.Y);
+			this._writer.Write(79, (short)line.DashLengths.Count);
+			foreach (double dashLength in line.DashLengths)
 			{
-				this._writer.Write(53, MathHelper.RadToDeg(line.Angle));
-				this._writer.Write(43, line.BasePoint.X);
-				this._writer.Write(44, line.BasePoint.Y);
-				this._writer.Write(45, line.Offset.X);
-				this._writer.Write(46, line.Offset.Y);
-				this._writer.Write(79, (short)line.DashLengths.Count);
-				foreach (double dashLength in line.DashLengths)
-				{
-					this._writer.Write(49, dashLength);
-				}
+				this._writer.Write(49, dashLength);
 			}
 		}
 	}
