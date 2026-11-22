@@ -61,6 +61,9 @@ internal abstract partial class DxfSectionWriterBase
 			case Leader leader:
 				this.writeLeader(leader);
 				break;
+			case Light light:
+				this.writeLight(light);
+				break;
 			case Line line:
 				this.writeLine(line);
 				break;
@@ -202,6 +205,31 @@ internal abstract partial class DxfSectionWriterBase
 			default:
 				return true;
 		}
+	}
+
+	private void writeLight(Light light)
+	{
+		DxfClassMap map = DxfClassMap.Create<Light>();
+
+		this._writer.Write(DxfCode.Subclass, DxfSubclassMarker.Light);
+		this._writer.Write(90, light.Version, map);
+		this._writer.Write(1, light.Name, map);
+		this._writer.Write(70, light.Type, map);
+		this._writer.Write(290, light.IsOn, map);
+		this._writer.Write(291, light.PlotGlyph, map);
+		this._writer.Write(40, light.Intensity, map);
+		this._writer.Write(10, light.Position, map);
+		this._writer.Write(11, light.Target, map);
+		this._writer.Write(72, light.Attenuation, map);
+		this._writer.Write(292, light.UseAttenuationLimits, map);
+		this._writer.Write(41, light.AttenuationStartLimit, map);
+		this._writer.Write(42, light.AttenuationEndLimit, map);
+		this._writer.Write(50, light.HotspotAngle, map);
+		this._writer.Write(51, light.FalloffAngle, map);
+		this._writer.Write(293, light.CastShadows, map);
+		this._writer.Write(73, light.ShadowType, map);
+		this._writer.Write(91, light.ShadowMapSize, map);
+		this._writer.Write(280, light.ShadowMapSoftness, map);
 	}
 
 	private void writeArc(Arc arc)
