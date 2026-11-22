@@ -1,6 +1,7 @@
 ﻿using ACadSharp.Entities;
 using ACadSharp.IO;
 using CSMath;
+using System;
 using System.IO;
 using System.Linq;
 using Xunit;
@@ -105,6 +106,57 @@ public class DxfWriterSingleObjectTests : WriterSingleObjectTests
 		Assert.InRange(ellipse.EndAngle, -MathHelper.TwoPI, MathHelper.TwoPI);
 		Assert.True(arc.CounterClockWise);
 		Assert.False(ellipse.CounterClockWise);
+	}
+
+	[Fact]
+	public void LightEntityRoundTripsAllStandardLightingProperties()
+	{
+		CadDocument document = new CadDocument();
+		Light light = new Light
+		{
+			Name = "TaskLight",
+			Type = LightType.Spot,
+			IsOn = true,
+			PlotGlyph = true,
+			Intensity = 240.0,
+			Position = new XYZ(1.0, 2.0, 3.0),
+			Target = new XYZ(4.0, 5.0, 6.0),
+			Attenuation = LightAttenuationType.InverseSquare,
+			UseAttenuationLimits = true,
+			AttenuationStartLimit = 7.0,
+			AttenuationEndLimit = 80.0,
+			HotspotAngle = Math.PI / 6.0,
+			FalloffAngle = Math.PI / 4.0,
+			CastShadows = true,
+			ShadowType = 1,
+			ShadowMapSize = 512,
+			ShadowMapSoftness = 2,
+		};
+		document.Entities.Add(light);
+
+		using MemoryStream output = new MemoryStream();
+		DxfWriter.Write(output, document);
+		using MemoryStream input = new MemoryStream(output.ToArray());
+		CadDocument read = DxfReader.Read(input);
+		Light roundTrip = Assert.Single(read.Entities.OfType<Light>());
+
+		Assert.Equal(light.Name, roundTrip.Name);
+		Assert.Equal(light.Type, roundTrip.Type);
+		Assert.Equal(light.IsOn, roundTrip.IsOn);
+		Assert.Equal(light.PlotGlyph, roundTrip.PlotGlyph);
+		Assert.Equal(light.Intensity, roundTrip.Intensity, 8);
+		Assert.Equal(light.Position, roundTrip.Position);
+		Assert.Equal(light.Target, roundTrip.Target);
+		Assert.Equal(light.Attenuation, roundTrip.Attenuation);
+		Assert.Equal(light.UseAttenuationLimits, roundTrip.UseAttenuationLimits);
+		Assert.Equal(light.AttenuationStartLimit, roundTrip.AttenuationStartLimit, 8);
+		Assert.Equal(light.AttenuationEndLimit, roundTrip.AttenuationEndLimit, 8);
+		Assert.Equal(light.HotspotAngle, roundTrip.HotspotAngle, 8);
+		Assert.Equal(light.FalloffAngle, roundTrip.FalloffAngle, 8);
+		Assert.Equal(light.CastShadows, roundTrip.CastShadows);
+		Assert.Equal(light.ShadowType, roundTrip.ShadowType);
+		Assert.Equal(light.ShadowMapSize, roundTrip.ShadowMapSize);
+		Assert.Equal(light.ShadowMapSoftness, roundTrip.ShadowMapSoftness);
 	}
 
 	protected virtual void writeDxfFile(SingleCaseGenerator data, ACadVersion version)

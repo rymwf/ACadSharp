@@ -312,6 +312,8 @@ internal abstract class DxfSectionReaderBase
 				return this.readEntityCodes<Ellipse>(new CadEntityTemplate<Ellipse>(), this.readEllipse);
 			case DxfFileToken.EntityLeader:
 				return this.readEntityCodes<Leader>(new CadLeaderTemplate(), this.readLeader);
+			case DxfFileToken.EntityLight:
+				return this.readEntityCodes<Light>(new CadEntityTemplate<Light>(), this.readEntitySubclassMap);
 			case DxfFileToken.EntityLine:
 				return this.readEntityCodes<Line>(new CadEntityTemplate<Line>(), this.readEntitySubclassMap);
 			case DxfFileToken.EntityLwPolyline:
