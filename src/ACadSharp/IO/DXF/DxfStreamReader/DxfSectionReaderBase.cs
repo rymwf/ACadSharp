@@ -2597,8 +2597,9 @@ internal abstract class DxfSectionReaderBase
 		{
 			//Undocumented
 			case 67:
-			case 68:
 				return true;
+			case 68:
+				return this.tryAssignCurrentValue(template.CadObject, map);
 			case 69:
 				tmp.ViewportId = this._reader.ValueAsShort;
 				return true;
