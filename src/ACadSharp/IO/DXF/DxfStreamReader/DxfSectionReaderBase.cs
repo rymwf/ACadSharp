@@ -822,15 +822,7 @@ internal abstract class DxfSectionReaderBase
 		switch (this._reader.Code)
 		{
 			case 40:
-				double radius = this._reader.ValueAsDouble;
-				if (radius <= 0)
-				{
-					circle.Radius = MathHelper.Epsilon;
-				}
-				else
-				{
-					circle.Radius = radius;
-				}
+				circle.SetRadiusFromDxf(this._reader.ValueAsDouble);
 				return true;
 			default:
 				return this.tryAssignCurrentValue(template.CadObject, map);
