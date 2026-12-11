@@ -304,6 +304,8 @@ internal abstract class DxfSectionReaderBase
 					return null;
 				}
 				return dimTemplate;
+			case DxfFileToken.EntityLargeRadialDimension:
+				return this.readEntityCodes<Dimension>(new CadDimensionTemplate(), this.readDimension);
 			case DxfFileToken.Entity3DFace:
 				return this.readEntityCodes<Face3D>(new CadEntityTemplate<Face3D>(), this.readEntitySubclassMap);
 			case DxfFileToken.EntityEllipse:
@@ -1034,6 +1036,10 @@ internal abstract class DxfSectionReaderBase
 					case DxfSubclassMarker.RadialDimension:
 						tmp.SetDimensionObject(new DimensionRadius());
 						map.SubClasses.TryAdd(this._reader.ValueAsString, DxfClassMap.Create<DimensionRadius>());
+						return true;
+					case DxfSubclassMarker.LargeRadialDimension:
+						tmp.SetDimensionObject(new DimensionRadius());
+						map.SubClasses.TryAdd(DxfSubclassMarker.LargeRadialDimension, DxfClassMap.Create<DimensionRadius>());
 						return true;
 					case DxfSubclassMarker.OrdinateDimension:
 						tmp.SetDimensionObject(new DimensionOrdinate());
