@@ -1311,6 +1311,7 @@ internal abstract class DxfSectionReaderBase
 				map.SubClasses.TryAdd(this._reader.ValueAsString, map.SubClasses[DxfSubclassMarker.Insert]);
 				return true;
 			case 66:
+				tmp.HasAtts = this._reader.ValueAsBool;
 				return true;
 			default:
 				return this.tryAssignCurrentValue(template.CadObject, map);
