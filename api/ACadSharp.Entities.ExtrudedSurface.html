@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ExtrudedSurface | ACadSharp </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ExtrudedSurface | ACadSharp ">
+      
+      <meta name="description" content="Represents an  entity.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/rymwf/ACadSharp/new/master/apiSpec/new?filename=ACadSharp_Entities_ExtrudedSurface.md&amp;value=---%0Auid%3A%20ACadSharp.Entities.ExtrudedSurface%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="ACadSharp">
+            ACadSharp
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="ACadSharp.Entities.ExtrudedSurface">
+
+
+
+  <h1 id="ACadSharp_Entities_ExtrudedSurface" data-uid="ACadSharp.Entities.ExtrudedSurface" class="text-break">
+    <span dir="auto">Class ExtrudedSurface</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L14"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="ACadSharp.html">ACadSharp</a>.<a class="xref" href="ACadSharp.Entities.html">Entities</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>ACadSharp.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Represents an <a class="xref" href="ACadSharp.Entities.ExtrudedSurface.html">ExtrudedSurface</a> entity.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfName(&quot;EXTRUDEDSURFACE&quot;)]
+[DxfSubClass(&quot;AcDbExtrudedSurface&quot;)]
+public class ExtrudedSurface : Surface, IEntity, IHandledCadObject, IGeometricEntity, IDxfClassDefined</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="ACadSharp.CadObject.html">CadObject</a></div>
+      <div><a class="xref" href="ACadSharp.Entities.Entity.html">Entity</a></div>
+      <div><a class="xref" href="ACadSharp.Entities.ModelerGeometry.html">ModelerGeometry</a></div>
+      <div><a class="xref" href="ACadSharp.Entities.Surface.html">Surface</a></div>
+      <div><span class="xref">ExtrudedSurface</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="ACadSharp.Entities.IEntity.html">IEntity</a></div>
+      <div><a class="xref" href="ACadSharp.IHandledCadObject.html">IHandledCadObject</a></div>
+      <div><a class="xref" href="ACadSharp.Entities.IGeometricEntity.html">IGeometricEntity</a></div>
+      <div><a class="xref" href="ACadSharp.Classes.IDxfClassDefined.html">IDxfClassDefined</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Surface.html#ACadSharp_Entities_Surface_ObjectType">Surface.ObjectType</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Surface.html#ACadSharp_Entities_Surface_UIsolines">Surface.UIsolines</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Surface.html#ACadSharp_Entities_Surface_VIsolines">Surface.VIsolines</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.ModelerGeometry.html#ACadSharp_Entities_ModelerGeometry_AcisData">ModelerGeometry.AcisData</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.ModelerGeometry.html#ACadSharp_Entities_ModelerGeometry_Guid">ModelerGeometry.Guid</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.ModelerGeometry.html#ACadSharp_Entities_ModelerGeometry_HasWireframeData">ModelerGeometry.HasWireframeData</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.ModelerGeometry.html#ACadSharp_Entities_ModelerGeometry_IsBinaryAcisData">ModelerGeometry.IsBinaryAcisData</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.ModelerGeometry.html#ACadSharp_Entities_ModelerGeometry_ModelerFormatVersion">ModelerGeometry.ModelerFormatVersion</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.ModelerGeometry.html#ACadSharp_Entities_ModelerGeometry_Point">ModelerGeometry.Point</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.ModelerGeometry.html#ACadSharp_Entities_ModelerGeometry_Silhouettes">ModelerGeometry.Silhouettes</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.ModelerGeometry.html#ACadSharp_Entities_ModelerGeometry_WireframeAcisData">ModelerGeometry.WireframeAcisData</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.ModelerGeometry.html#ACadSharp_Entities_ModelerGeometry_Wires">ModelerGeometry.Wires</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.ModelerGeometry.html#ACadSharp_Entities_ModelerGeometry_ApplyTransform_CSMath_Transform_">ModelerGeometry.ApplyTransform(Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.ModelerGeometry.html#ACadSharp_Entities_ModelerGeometry_GetAcisText">ModelerGeometry.GetAcisText()</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.ModelerGeometry.html#ACadSharp_Entities_ModelerGeometry_GetBoundingBox">ModelerGeometry.GetBoundingBox()</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.ModelerGeometry.html#ACadSharp_Entities_ModelerGeometry_IsValid_ACadSharp_IO_CadFileFormat_ACadSharp_ACadVersion_System_Collections_Generic_IList_System_String___">ModelerGeometry.IsValid(CadFileFormat, ACadVersion, out IList&lt;string&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.ModelerGeometry.html#ACadSharp_Entities_ModelerGeometry_SetAcisText_System_String_">ModelerGeometry.SetAcisText(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_BookColor">Entity.BookColor</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_Color">Entity.Color</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_HasProxyGeometries">Entity.HasProxyGeometries</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_IsInvisible">Entity.IsInvisible</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_Layer">Entity.Layer</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_LineType">Entity.LineType</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_LineTypeScale">Entity.LineTypeScale</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_LineWeight">Entity.LineWeight</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_Material">Entity.Material</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_PlotStyle">Entity.PlotStyle</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_ProxyGeometries">Entity.ProxyGeometries</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_Transparency">Entity.Transparency</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_ApplyRotation_CSMath_XYZ_System_Double_">Entity.ApplyRotation(XYZ, double)</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_ApplyScaling_CSMath_XYZ_">Entity.ApplyScaling(XYZ)</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_ApplyScaling_CSMath_XYZ_CSMath_XYZ_">Entity.ApplyScaling(XYZ, XYZ)</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_ApplyTranslation_CSMath_XYZ_">Entity.ApplyTranslation(XYZ)</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_Clone">Entity.Clone()</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_GetActiveColor">Entity.GetActiveColor()</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_GetActiveLineType">Entity.GetActiveLineType()</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_GetActiveLineWeightType">Entity.GetActiveLineWeightType()</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_MatchProperties_ACadSharp_Entities_IEntity_">Entity.MatchProperties(IEntity)</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_applyRotation_System_Collections_Generic_IEnumerable_CSMath_XY__System_Double_">Entity.applyRotation(IEnumerable&lt;XY&gt;, double)</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_applyWorldMatrix_CSMath_XYZ_CSMath_Transform_CSMath_Matrix3_CSMath_Matrix3_">Entity.applyWorldMatrix(XYZ, Transform, Matrix3, Matrix3)</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_getWorldMatrix_CSMath_Transform_CSMath_XYZ_CSMath_XYZ_CSMath_Matrix3__CSMath_Matrix3__">Entity.getWorldMatrix(Transform, XYZ, XYZ, out Matrix3, out Matrix3)</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Entities.Entity.html#ACadSharp_Entities_Entity_transformNormal_CSMath_Transform_CSMath_XYZ_">Entity.transformNormal(Transform, XYZ)</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.CadObject.html#ACadSharp_CadObject_Document">CadObject.Document</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.CadObject.html#ACadSharp_CadObject_ExtendedData">CadObject.ExtendedData</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.CadObject.html#ACadSharp_CadObject_Handle">CadObject.Handle</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.CadObject.html#ACadSharp_CadObject_HasDynamicSubclass">CadObject.HasDynamicSubclass</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.CadObject.html#ACadSharp_CadObject_Owner">CadObject.Owner</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.CadObject.html#ACadSharp_CadObject_Reactors">CadObject.Reactors</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.CadObject.html#ACadSharp_CadObject_XDictionary">CadObject.XDictionary</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.CadObject.html#ACadSharp_CadObject_AddReactor_ACadSharp_CadObject_">CadObject.AddReactor(CadObject)</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.CadObject.html#ACadSharp_CadObject_CleanReactors">CadObject.CleanReactors()</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.CadObject.html#ACadSharp_CadObject_CreateExtendedDictionary">CadObject.CreateExtendedDictionary()</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.CadObject.html#ACadSharp_CadObject_IsValid_ACadSharp_IO_CadFileFormat_ACadSharp_ACadVersion_">CadObject.IsValid(CadFileFormat, ACadVersion)</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.CadObject.html#ACadSharp_CadObject_RemoveReactor_ACadSharp_CadObject_">CadObject.RemoveReactor(CadObject)</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.CadObject.html#ACadSharp_CadObject_ToString">CadObject.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.CadObject.html#ACadSharp_CadObject_updateCollectionEntry__1___0_System_Action___0__ACadSharp_Objects_Collections_ObjectDictionaryCollection___0__">CadObject.updateCollectionEntry&lt;T&gt;(T, Action&lt;T&gt;, ObjectDictionaryCollection&lt;T&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.CadObject.html#ACadSharp_CadObject_updateTableEntry__1___0_System_Action___0__ACadSharp_Tables_Collections_Table___0__">CadObject.updateTableEntry&lt;T&gt;(T, Action&lt;T&gt;, Table&lt;T&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="ACadSharp.Extensions.CadObjectExtensions.html#ACadSharp_Extensions_CadObjectExtensions_CloneTyped__1___0_">CadObjectExtensions.CloneTyped&lt;T&gt;(T)</a>
+  </div>
+  <div>
+      <a class="xref" href="CSMath.Geometry.LineExtensions.html#CSMath_Geometry_LineExtensions_TryFindIntersection__3___0___1___2__">LineExtensions.TryFindIntersection&lt;T, S, R&gt;(T, S, out R)</a>
+  </div>
+  </dd></dl>
+
+
+
+  <h2 id="ACadSharp_Entities_ExtrudedSurface_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Object name <a class="xref" href="ACadSharp.DxfFileToken.html#ACadSharp_DxfFileToken_EntityExtrudedSurface">EntityExtrudedSurface</a> <br>
+Dxf class name <a class="xref" href="ACadSharp.DxfSubclassMarker.html#ACadSharp_DxfSubclassMarker_ExtrudedSurface">ExtrudedSurface</a></p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_AlignAngle_" data-uid="ACadSharp.Entities.ExtrudedSurface.AlignAngle*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_AlignAngle" data-uid="ACadSharp.Entities.ExtrudedSurface.AlignAngle">
+    <span dir="auto">AlignAngle</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L21"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Align angle, in radians.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfCodeValue(DxfReferenceType.IsAngle, new int[] { 49 })]
+public double AlignAngle { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_AlignStart_" data-uid="ACadSharp.Entities.ExtrudedSurface.AlignStart*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_AlignStart" data-uid="ACadSharp.Entities.ExtrudedSurface.AlignStart">
+    <span dir="auto">AlignStart</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Flag that indicates if the sweep entity is aligned at the start of the path.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 292 })]
+public bool AlignStart { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_Bank_" data-uid="ACadSharp.Entities.ExtrudedSurface.Bank*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_Bank" data-uid="ACadSharp.Entities.ExtrudedSurface.Bank">
+    <span dir="auto">Bank</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L33"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Flag that indicates if the sweep entity banks (rotates) along a 3D path.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 293 })]
+public bool Bank { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_BasePointSet_" data-uid="ACadSharp.Entities.ExtrudedSurface.BasePointSet*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_BasePointSet" data-uid="ACadSharp.Entities.ExtrudedSurface.BasePointSet">
+    <span dir="auto">BasePointSet</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L39"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Flag that indicates if the base point has been set.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 294 })]
+public bool BasePointSet { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_BinaryData_" data-uid="ACadSharp.Entities.ExtrudedSurface.BinaryData*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_BinaryData" data-uid="ACadSharp.Entities.ExtrudedSurface.BinaryData">
+    <span dir="auto">BinaryData</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L45"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Binary data of the extruded entity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 310 })]
+public byte[] BinaryData { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_ClassId_" data-uid="ACadSharp.Entities.ExtrudedSurface.ClassId*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_ClassId" data-uid="ACadSharp.Entities.ExtrudedSurface.ClassId">
+    <span dir="auto">ClassId</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L51"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Class ID.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 90 })]
+public int? ClassId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_Direction_" data-uid="ACadSharp.Entities.ExtrudedSurface.Direction*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_Direction" data-uid="ACadSharp.Entities.ExtrudedSurface.Direction">
+    <span dir="auto">Direction</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L57"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sweep vector that defines the direction and length of the extrusion.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 10, 20, 30 })]
+public XYZ Direction { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CSMath.XYZ.html">XYZ</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_DraftAngle_" data-uid="ACadSharp.Entities.ExtrudedSurface.DraftAngle*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_DraftAngle" data-uid="ACadSharp.Entities.ExtrudedSurface.DraftAngle">
+    <span dir="auto">DraftAngle</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L63"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draft angle, in radians.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfCodeValue(DxfReferenceType.IsAngle, new int[] { 42 })]
+public double DraftAngle { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_DraftEndDistance_" data-uid="ACadSharp.Entities.ExtrudedSurface.DraftEndDistance*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_DraftEndDistance" data-uid="ACadSharp.Entities.ExtrudedSurface.DraftEndDistance">
+    <span dir="auto">DraftEndDistance</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L69"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draft end distance.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 44 })]
+public double DraftEndDistance { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_DraftStartDistance_" data-uid="ACadSharp.Entities.ExtrudedSurface.DraftStartDistance*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_DraftStartDistance" data-uid="ACadSharp.Entities.ExtrudedSurface.DraftStartDistance">
+    <span dir="auto">DraftStartDistance</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L75"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draft start distance.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 43 })]
+public double DraftStartDistance { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_ExtrusionTransform_" data-uid="ACadSharp.Entities.ExtrudedSurface.ExtrusionTransform*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_ExtrusionTransform" data-uid="ACadSharp.Entities.ExtrudedSurface.ExtrusionTransform">
+    <span dir="auto">ExtrusionTransform</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L81"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Transform matrix of the extruded entity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Matrix4 ExtrusionTransform { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CSMath.Matrix4.html">Matrix4</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_IsSolid_" data-uid="ACadSharp.Entities.ExtrudedSurface.IsSolid*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_IsSolid" data-uid="ACadSharp.Entities.ExtrudedSurface.IsSolid">
+    <span dir="auto">IsSolid</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L86"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Flag that indicates if the extrusion creates a solid.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 290 })]
+public bool IsSolid { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_ObjectName_" data-uid="ACadSharp.Entities.ExtrudedSurface.ObjectName*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_ObjectName" data-uid="ACadSharp.Entities.ExtrudedSurface.ObjectName">
+    <span dir="auto">ObjectName</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L90"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The CAD class name of an object.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ObjectName { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_PathEntityTransform_" data-uid="ACadSharp.Entities.ExtrudedSurface.PathEntityTransform*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_PathEntityTransform" data-uid="ACadSharp.Entities.ExtrudedSurface.PathEntityTransform">
+    <span dir="auto">PathEntityTransform</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L95"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Transform matrix of the path entity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Matrix4 PathEntityTransform { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CSMath.Matrix4.html">Matrix4</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_PathEntityTransformComputed_" data-uid="ACadSharp.Entities.ExtrudedSurface.PathEntityTransformComputed*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_PathEntityTransformComputed" data-uid="ACadSharp.Entities.ExtrudedSurface.PathEntityTransformComputed">
+    <span dir="auto">PathEntityTransformComputed</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L100"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Flag that indicates if the path entity transform has been computed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 296 })]
+public bool PathEntityTransformComputed { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_ReferenceVector_" data-uid="ACadSharp.Entities.ExtrudedSurface.ReferenceVector*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_ReferenceVector" data-uid="ACadSharp.Entities.ExtrudedSurface.ReferenceVector">
+    <span dir="auto">ReferenceVector</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L106"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reference vector for controlling twist.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 11, 21, 31 })]
+public XYZ ReferenceVector { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CSMath.XYZ.html">XYZ</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_ScaleFactor_" data-uid="ACadSharp.Entities.ExtrudedSurface.ScaleFactor*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_ScaleFactor" data-uid="ACadSharp.Entities.ExtrudedSurface.ScaleFactor">
+    <span dir="auto">ScaleFactor</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L112"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Scale factor applied along the extrusion.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 48 })]
+public double ScaleFactor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_SubclassMarker_" data-uid="ACadSharp.Entities.ExtrudedSurface.SubclassMarker*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_SubclassMarker" data-uid="ACadSharp.Entities.ExtrudedSurface.SubclassMarker">
+    <span dir="auto">SubclassMarker</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L116"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Object Subclass marker.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string SubclassMarker { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_SweepAlignment_" data-uid="ACadSharp.Entities.ExtrudedSurface.SweepAlignment*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_SweepAlignment" data-uid="ACadSharp.Entities.ExtrudedSurface.SweepAlignment">
+    <span dir="auto">SweepAlignment</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L121"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sweep alignment option.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 70 })]
+public SweepAlignment SweepAlignment { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ACadSharp.Entities.SweepAlignment.html">SweepAlignment</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_SweepEntityTransform_" data-uid="ACadSharp.Entities.ExtrudedSurface.SweepEntityTransform*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_SweepEntityTransform" data-uid="ACadSharp.Entities.ExtrudedSurface.SweepEntityTransform">
+    <span dir="auto">SweepEntityTransform</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L127"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Transform matrix of the sweep entity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Matrix4 SweepEntityTransform { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CSMath.Matrix4.html">Matrix4</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_SweepEntityTransformComputed_" data-uid="ACadSharp.Entities.ExtrudedSurface.SweepEntityTransformComputed*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_SweepEntityTransformComputed" data-uid="ACadSharp.Entities.ExtrudedSurface.SweepEntityTransformComputed">
+    <span dir="auto">SweepEntityTransformComputed</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L132"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Flag that indicates if the sweep entity transform has been computed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 295 })]
+public bool SweepEntityTransformComputed { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_TwistAngle_" data-uid="ACadSharp.Entities.ExtrudedSurface.TwistAngle*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_TwistAngle" data-uid="ACadSharp.Entities.ExtrudedSurface.TwistAngle">
+    <span dir="auto">TwistAngle</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L138"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Twist angle, in radians.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfCodeValue(DxfReferenceType.IsAngle, new int[] { 45 })]
+public double TwistAngle { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_Unknown71_" data-uid="ACadSharp.Entities.ExtrudedSurface.Unknown71*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_Unknown71" data-uid="ACadSharp.Entities.ExtrudedSurface.Unknown71">
+    <span dir="auto">Unknown71</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L144"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Undocumented value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 71 })]
+public short Unknown71 { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int16">short</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="ACadSharp_Entities_ExtrudedSurface_GetDxfClass_" data-uid="ACadSharp.Entities.ExtrudedSurface.GetDxfClass*" data-overload></a>
+
+  <h3 id="ACadSharp_Entities_ExtrudedSurface_GetDxfClass" data-uid="ACadSharp.Entities.ExtrudedSurface.GetDxfClass">
+    <span dir="auto">GetDxfClass()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L148"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the <a class="xref" href="ACadSharp.Classes.DxfClass.html">DxfClass</a> instance associated with this class.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override DxfClass GetDxfClass()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ACadSharp.Classes.DxfClass.html">DxfClass</a></dt>
+    <dd><p>The <a class="xref" href="ACadSharp.Classes.DxfClass.html">DxfClass</a> instance associated with this class.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/rymwf/ACadSharp/blob/master/src/ACadSharp/Entities/ExtrudedSurface.cs/#L14" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
