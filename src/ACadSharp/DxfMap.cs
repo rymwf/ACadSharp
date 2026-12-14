@@ -101,12 +101,7 @@ namespace ACadSharp
 
 			_cache.TryAdd(type, map);
 
-			if (tryGetFromCache(type, out map))
-			{
-				return map;
-			}
-
-			return map;
+			return clone(map);
 		}
 
 		/// <summary>
@@ -125,27 +120,32 @@ namespace ACadSharp
 
 		private static bool tryGetFromCache(Type type, out DxfMap map)
 		{
-			map = null;
-
 			if (_cache.TryGetValue(type, out var curr))
 			{
-				map = new DxfMap();
-				map.Name = curr.Name;
-
-				foreach (var p in curr.DxfProperties)
-				{
-					map.DxfProperties.Add(p.Key, p.Value);
-				}
-
-				foreach (var sub in curr.SubClasses)
-				{
-					map.SubClasses.Add(sub.Key, sub.Value);
-				}
-
+				map = clone(curr);
 				return true;
 			}
 
+			map = null;
 			return false;
+		}
+
+		private static DxfMap clone(DxfMap curr)
+		{
+			var map = new DxfMap();
+			map.Name = curr.Name;
+
+			foreach (var p in curr.DxfProperties)
+			{
+				map.DxfProperties.Add(p.Key, p.Value);
+			}
+
+			foreach (var sub in curr.SubClasses)
+			{
+				map.SubClasses.Add(sub.Key, sub.Value);
+			}
+
+			return map;
 		}
 	}
 }

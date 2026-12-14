@@ -5,6 +5,8 @@ using ACadSharp.Tests.Common;
 using System;
 using System.Linq;
 using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace ACadSharp.Tests.Internal;
@@ -69,5 +71,40 @@ public class DxfMapTests
 
 		Assert.True(map.SubClasses.ContainsKey(DxfSubclassMarker.Entity));
 		Assert.True(map.SubClasses.ContainsKey(DxfSubclassMarker.Polyline));
+	}
+
+	[Fact]
+	public void CreateMapIsThreadSafeDuringConcurrentClearCache()
+	{
+		using var cts = new CancellationTokenSource();
+		var clearer = Task.Run(() =>
+		{
+			while (!cts.IsCancellationRequested)
+			{
+				DxfMap.ClearCache();
+			}
+		});
+
+		try
+		{
+			var workers = Enumerable.Range(0, 4)
+				.Select(_ => Task.Run(() =>
+				{
+					for (var i = 0; i < 2000; i++)
+					{
+						var map = DxfMap.Create<Hatch>();
+						Assert.NotNull(map);
+						Assert.True(map.SubClasses.ContainsKey(DxfSubclassMarker.Hatch));
+					}
+				}))
+				.ToArray();
+
+			Task.WaitAll(workers);
+		}
+		finally
+		{
+			cts.Cancel();
+			clearer.GetAwaiter().GetResult();
+		}
 	}
 }
