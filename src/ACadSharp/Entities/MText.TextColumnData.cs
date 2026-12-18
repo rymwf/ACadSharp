@@ -10,6 +10,8 @@ public partial class MText
 	/// </summary>
 	public class TextColumnData
 	{
+		private int _columnCount;
+
 		/// <summary>
 		/// Gets or sets a value indicating whether height is automatic
 		/// </summary>
@@ -17,10 +19,20 @@ public partial class MText
 		public bool AutoHeight { get; set; }
 
 		/// <summary>
-		/// Gets the number of columns.
+		/// Gets or sets the number of columns.
 		/// </summary>
 		[DxfCodeValue(72)]
-		public int ColumnCount { get { return this.Heights.Count; } }
+		public int ColumnCount
+		{
+			get
+			{
+				return this.Heights.Count > 0 ? this.Heights.Count : this._columnCount;
+			}
+			set
+			{
+				this._columnCount = value < 0 ? 0 : value;
+			}
+		}
 
 		/// <summary>
 		/// Text column type
