@@ -267,7 +267,8 @@ namespace ACadSharp
 			}
 			else if (this._property.PropertyType.IsEnum)
 			{
-				this._property.SetValue(obj, Enum.ToObject(this._property.PropertyType, value));
+				object enumValue = value is bool boolValue ? (boolValue ? 1 : 0) : value;
+				this._property.SetValue(obj, Enum.ToObject(this._property.PropertyType, enumValue));
 			}
 			else if (this._property.PropertyType.IsEquivalentTo(typeof(ushort)))
 			{
@@ -369,7 +370,8 @@ namespace ACadSharp
 			}
 			else if (this._property.PropertyType.IsEnum)
 			{
-				this._property.SetValue(obj, Enum.ToObject(this._property.PropertyType, value));
+				object enumValue = value is bool boolValue ? (boolValue ? 1 : 0) : value;
+				this._property.SetValue(obj, Enum.ToObject(this._property.PropertyType, enumValue));
 			}
 			else if (this._property.PropertyType.IsEquivalentTo(typeof(ushort)))
 			{

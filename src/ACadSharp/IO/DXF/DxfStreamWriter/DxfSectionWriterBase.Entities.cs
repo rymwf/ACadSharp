@@ -349,6 +349,11 @@ internal abstract partial class DxfSectionWriterBase
 				this._writer.Write(14, bv, map);
 			}
 		}
+
+		if (this.Version >= ACadVersion.AC1024)
+		{
+			this._writer.Write(290, image.ClipMode == ClipMode.Inside, map);
+		}
 	}
 
 	private void writeCell(TableEntity.Cell cell)
