@@ -52,9 +52,14 @@ public class Shape : Entity, IOrientable
 	public double Rotation { get; set; } = 0;
 
 	/// <summary>
-	/// Shape name.
+	/// Name of the shape definition stored in the SHX shape file.
 	/// </summary>
-	[DxfCodeValue(DxfReferenceType.Name, 2)]
+	[DxfCodeValue(2)]
+	public string ShapeName { get; set; } = string.Empty;
+
+	/// <summary>
+	/// SHAPEFILE text style associated with this entity when the source format stores one.
+	/// </summary>
 	public TextStyle ShapeStyle
 	{
 		get { return this._style; }
@@ -112,8 +117,9 @@ public class Shape : Entity, IOrientable
 	public override CadObject Clone()
 	{
 		Shape clone = (Shape)base.Clone();
-
-		clone.ShapeStyle = (TextStyle)(this.ShapeStyle?.Clone());
+		clone.ShapeName = this.ShapeName;
+		if (this.ShapeStyle != null)
+			clone.ShapeStyle = (TextStyle)this.ShapeStyle.Clone();
 
 		return clone;
 	}
