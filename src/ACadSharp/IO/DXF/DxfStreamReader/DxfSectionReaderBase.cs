@@ -2545,6 +2545,21 @@ internal abstract class DxfSectionReaderBase
 			case 340:
 				tmp.DefinitionHandle = this._reader.ValueAsHandle;
 				return true;
+			case 11:
+				var x = this._reader.ValueAsDouble;
+				this._reader.ReadNext();
+				if (this._reader.Code != 21)
+				{
+					this._builder.Notify(
+						$"Invalid PDF underlay clip boundary for {tmp.CadObject.Handle}: expected group code 21 after group code 11.",
+						NotificationType.Warning);
+					this.lockPointer = true;
+					return true;
+				}
+
+				var y = this._reader.ValueAsDouble;
+				((PdfUnderlay)tmp.CadObject).ClipBoundaryVertices.Add(new XY(x, y));
+				return true;
 			default:
 				return this.tryAssignCurrentValue(template.CadObject, map);
 		}
